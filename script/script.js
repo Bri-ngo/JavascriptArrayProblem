@@ -34,10 +34,10 @@ function getMaxSubSum(arr) {
 getMaxSubSum(Table);
 
 /*
-GET first: calculate the whole block (add all the elements of the array together) and push to results array.
+first CALC: calculate the whole block (add all the elements of the array together) and push to results array.
 
 
-GET second: calculate the whole block but exclude adding the final number, meaning the array's length will decrease at each iteration, add each iteration 
+second CALC: calculate the whole block but exclude adding the final number, meaning the array's length will decrease at each iteration, add each iteration 
 result to the result array:
 1- we have array [] and sum = 0.
 2- we calculate sum = sum + array [i] with i < array.length.
@@ -46,7 +46,7 @@ result to the result array:
 5- repeat until array's length is 0.
 
 
-GET third: same as the second but exclude adding the first number, the array's starting value will be upped at each iteration, add each iteration 
+third CALC: same as the second but exclude adding the first number, the array's starting value will be upped at each iteration, add each iteration 
 result to the result array:
 1- we have array [] and sum = 0.
 2- we calculate sum = sum + array [i] with i < array.length.
@@ -57,5 +57,5 @@ result to the result array:
 
 COMPARE : sum is the largest of the results results.
 
-calculation functions are wrong, you need to do a loop inside of a loop to decrease or exclude beginning of the array depending on the function.
+6/12/2026 calculation functions are wrong, you need to do a loop inside of a loop to decrease or exclude beginning of the array depending on the function.
 */
