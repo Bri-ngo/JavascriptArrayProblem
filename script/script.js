@@ -4,21 +4,35 @@ function getMaxSubSum(arr) {
     let array = arr;
     let results = []; //storing results to compare between them.
     let sum;
-
-    function calculateBlockSumExcludingEnd (array) {
+    
+    function calculateBlockSumDecrementingArrayLength (array) {
         let arrayLength = array.length - 1;
         do {
             sum = 0;
-            for (let b = 0; b <= arrayLength; b++) {
-                sum = sum + array[b]
+            for (let a = 0; a <= arrayLength; a++) {
+                sum = sum + array[a]
             }
             results.push(sum);
             arrayLength--;
-        }
-        while (!(arrayLength < 0));
+        } while (arrayLength >= 0);
         console.log(results);
     }
-    calculateBlockSumExcludingEnd(array);
+    function calculateBlockSumIncrementingLoopVariable (array) {
+        let arrayLength = array.length - 1;
+        let start = 0;
+        do {
+            sum = 0;
+            for (b = start; b <= arrayLength; b++) {
+                sum = sum + array[b]
+            }
+            results.push(sum);
+            start++;
+        } while (start <= arrayLength);
+        console.log(results);
+    }
+    
+    calculateBlockSumDecrementingArrayLength(array);
+    calculateBlockSumIncrementingLoopVariable(array);
 }
 
 getMaxSubSum(Table);
@@ -49,5 +63,9 @@ COMPARE : sum is the largest of the results results.
 
 6/12/2026 calculation functions are wrong, you need to do a loop inside of a loop to decrease or exclude beginning of the array depending on the function.
 8/12/2026 managed to get the second function to calculate correctly while decrementing the array's length and storing each iteration value into the result[].
-          since it already calculates the full array in the first iteration i deleted the first function.
+          since it already calculates the full array in the first iteration i deleted the fullBlockCalc function.
+          Second function that increments the loop variable is somewhat trickier, the variables does not revert to zero after each iteration.
+          Solution:
+          had to initialize the loop variable to another variable outside of the loop as a starting value and increment that value at each iteration.
+
 */
