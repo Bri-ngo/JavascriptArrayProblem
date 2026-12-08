@@ -5,19 +5,9 @@ function getMaxSubSum(arr) {
     let results = []; //storing results to compare between them.
     let sum;
 
-    function calculateFullBlockSum (array) {
+    function calculateBlockSumExcludingEnd (array) {
         let arrayLength = array.length - 1;
-        for (let a = 0; a <= arrayLength; a++) { 
-            sum = 0;
-            sum = sum + array[a];
-            }
-            results.push(sum);
-            return results;
-    }
-
-    function calculateBlockExcludingEndSum (array) {
-        let arrayLength = array.length - 1;
-        for (let a = 0; a <= arrayLength; a++) {
+        do {
             sum = 0;
             for (let b = 0; b <= arrayLength; b++) {
                 sum = sum + array[b]
@@ -25,10 +15,10 @@ function getMaxSubSum(arr) {
             results.push(sum);
             arrayLength--;
         }
-        return results;
+        while (!(arrayLength < 0));
+        console.log(results);
     }
-    console.log(calculateFullBlockSum(array));
-    console.log(calculateBlockExcludingEndSum(array));
+    calculateBlockSumExcludingEnd(array);
 }
 
 getMaxSubSum(Table);
@@ -58,4 +48,6 @@ result to the result array:
 COMPARE : sum is the largest of the results results.
 
 6/12/2026 calculation functions are wrong, you need to do a loop inside of a loop to decrease or exclude beginning of the array depending on the function.
+8/12/2026 managed to get the second function to calculate correctly while decrementing the array's length and storing each iteration value into the result[].
+          since it already calculates the full array in the first iteration i deleted the first function.
 */
