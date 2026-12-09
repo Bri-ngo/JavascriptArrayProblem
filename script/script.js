@@ -3,10 +3,8 @@ const Table = [1, -2, 3, 4, -9, 6];
 function getMaxSubSum(arr) {
     let array = arr;
     let arrayLength = array.length - 1;
-    let splits = []; //to store split arrays
     let results = []; //storing results to compare between them.
     let sum; //sum of an iteration.
-    let combination = []; //combination that resulted the sum.
     for (let a = arrayLength; a >= 1; a--) {
         let firstSubArray = array.slice(0, a);
         let secondSubArray = array.slice(a);
@@ -15,20 +13,9 @@ function getMaxSubSum(arr) {
         sum = function (subArray) { return subArray.reduce((accumulator, currentValue) => accumulator + currentValue, 0) };
         let firstSum = sum(firstSubArray);
         let secondSum = sum(secondSubArray);
-        // console.log(`first sum :${firstSum}, second sum: ${secondSum}.`);
-
-        splits.push(firstSubArray);
-        splits.push(secondSubArray);
-        console.log(`arrays ${splits}`);
-
-        results.push(firstSum);
-        results.push(secondSum);
-        // console.log(results);
-        
-        // let combined = {ArrayCombination: `${splits}`, ArraySum: `${results}`};
-        // combination.push(combined);
-        // console.log(combination);
+        results.push([firstSubArray, firstSum], [secondSubArray, secondSum])
     }
+    console.log(results);
 }
 getMaxSubSum(Table);
 
