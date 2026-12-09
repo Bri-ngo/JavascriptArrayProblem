@@ -19,7 +19,7 @@ function getMaxSubSum(arr) {
 
         splits.push(firstSubArray);
         splits.push(secondSubArray);
-        // console.log(`arrays ${splits}`);
+        console.log(`arrays ${splits}`);
 
         results.push(firstSum);
         results.push(secondSum);
@@ -84,5 +84,17 @@ COMPARE : compare between the elements to find the largest and return it and it'
           6- repeat step 1. 
              but if the outer loop's array (original array) has a length that is even, the script stops at array length 1.
              if the length is odd script stops at array length 0.
+            
+             4:50 pm, i actually realized i can get the result of the sum of different array iterations by just subtracting the popped element.
+             meaning if i have [1, -2, 3,4 -9, 6] and it's sum is -3, i can get the sum of [1, -2, 3,4 -9] by just subtracting -3 from [6] (popped element).
+             and that will be done for the second time when we pop the elements from the start. 
+
+             Another possible function is to just see the difference between every combination of elements, and the one with the biggest positive difference
+             is the winner, example: we have [1, -2, 3,4 -9, 6], difference between 1 and -2 is -1, we discard it since it's less than zero.
+             we want the difference to be at best above 0 and at worse 0. we do it again for -2 and 3, we get 1, then 3 and 4, 1 again, then 4 and -9
+             we get -5 so it's discarded, then -9 and 6 it gives -3 also discarded. but now we have two combinations with the same largest diff number.
+             what we do here is we just calculate the combinations with the top diff number and see which one has the largest result.
+             of course i only mentioned the double digit combination but it can be applied to the last element popping and first element popping functions
+             and iterate from there.
 
 */
