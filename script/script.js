@@ -3,19 +3,35 @@ const Table = [1, -2, 3, 4, -9, 6];
 function getMaxSubSum(arr) {
     let array = arr;
     let arrayLength = array.length - 1;
-    let results = []; //storing results to compare between them.
-    let sum; //sum of an iteration.
-    for (let a = arrayLength; a >= 1; a--) {
+    let results = []; 
+    let sum; 
+    do
+    {
+        // slicing the original array into two arrays and shifting the slicing point to the left.
+        for (let a = arrayLength; a >= 1; a--) {
         let firstSubArray = array.slice(0, a);
         let secondSubArray = array.slice(a);
-        // console.log(`first sub array: ${firstSubArray}. second sub array: ${secondSubArray}`);
-
+        // calculating the sum of each iteration's arrays.
         sum = function (subArray) { return subArray.reduce((accumulator, currentValue) => accumulator + currentValue, 0) };
         let firstSum = sum(firstSubArray);
         let secondSum = sum(secondSubArray);
+        // saving the sum and the array (combination) into a variable to compare
         results.push([firstSubArray, firstSum], [secondSubArray, secondSum])
+        }
+        console.log(array);
+        array = array.slice(1, -1); // cut the first and last element of the array in each iteration.
+        arrayLength = arrayLength - 2; // reduce the length to be on par with the new array.
+    } while (array.length >= 2)
+
+        console.table(results);
+
+    let largest = results[0][1]; // Initialize with first element
+    for (let b = 1; b < results.length; b++) {
+    if (results[b][1] > largest) {
+        largest = results[b][1];
     }
-    console.log(results);
+    }   
+    return largest;
 }
 getMaxSubSum(Table);
 
