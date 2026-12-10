@@ -11,27 +11,22 @@ function getMaxSubSum(arr) {
         for (let a = arrayLength; a >= 1; a--) {
         let firstSubArray = array.slice(0, a);
         let secondSubArray = array.slice(a);
+
         // calculating the sum of each iteration's arrays.
         sum = function (subArray) { return subArray.reduce((accumulator, currentValue) => accumulator + currentValue, 0) };
         let firstSum = sum(firstSubArray);
-        let secondSum = sum(secondSubArray);
+        let secondSum = firstSum - secondSubArray[0];
+        console.log(`first sum:${firstSum}`);
+        console.log(`first element of the second subaray:${secondSubArray[0]}`);
+        console.log(`second sum:${secondSum}`);
+
         // saving the sum and the array (combination) into a variable to compare
         results.push([firstSubArray, firstSum], [secondSubArray, secondSum])
         }
-        console.log(array);
         array = array.slice(1, -1); // cut the first and last element of the array in each iteration.
         arrayLength = arrayLength - 2; // reduce the length to be on par with the new array.
     } while (array.length >= 2)
-
-        console.table(results);
-
-    let largest = results[0][1]; // Initialize with first element
-    for (let b = 1; b < results.length; b++) {
-    if (results[b][1] > largest) {
-        largest = results[b][1];
-    }
-    }   
-    return largest;
+    return results;
 }
 getMaxSubSum(Table);
 
