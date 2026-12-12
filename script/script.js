@@ -5,29 +5,31 @@ function getMaxSubSum(arr) {
     let arrayLength = array.length - 1;
     let results = []; 
     let sum; 
-    do
-    {
-        // slicing the original array into two arrays and shifting the slicing point to the left.
-        for (let a = arrayLength; a >= 1; a--) {
-        let firstSubArray = array.slice(0, a);
-        let secondSubArray = array.slice(a);
+    let max;
+    let largest;
 
-        // calculating the sum of each iteration's arrays.
-        sum = function (subArray) { return subArray.reduce((accumulator, currentValue) => accumulator + currentValue, 0) };
-        let firstSum = sum(firstSubArray);
-        let secondSum = firstSum - secondSubArray[0];
-        console.log(`first sum:${firstSum}`);
-        console.log(`first element of the second subaray:${secondSubArray[0]}`);
-        console.log(`second sum:${secondSum}`);
-
-        // saving the sum and the array (combination) into a variable to compare
-        results.push([firstSubArray, firstSum], [secondSubArray, secondSum])
+        function arraySum(arr) {
+            return arr.reduce((accumulator, currentValue) => accumulator + currentValue, 0)
         }
-        array = array.slice(1, -1); // cut the first and last element of the array in each iteration.
-        arrayLength = arrayLength - 2; // reduce the length to be on par with the new array.
-    } while (array.length >= 2)
-    return results;
-}
+
+        for (let i = 0; i < arrayLength; i++) {
+            max = array[0];
+            //finding biggest element.
+            if (array[i] > max) { 
+                max = array[i];
+            }
+        }
+        //comparing biggest element with the sum of the whole array.
+        if (max > arraySum(arr)) {
+            largest = max;
+        }
+        else {
+            largest = "not found";
+        }
+    console.log(max);
+    console.log(arraySum(arr));
+    console.log(largest);
+    }
 getMaxSubSum(Table);
 
 /*
@@ -94,5 +96,32 @@ COMPARE : compare between the elements to find the largest and return it and it'
              what we do here is we just calculate the combinations with the top diff number and see which one has the largest result.
              of course i only mentioned the double digit combination but it can be applied to the last element popping and first element popping functions
              and iterate from there.
+
+10/12/2026 after much thinking i realized i was looking at the problem from a wrong point of view, the last comment i wrote was wrong for checking 
+           the difference between each combination.
+           the better approach now is: 
+           0-to check for the largest number in the array, and compare it with the sum of the combination of the rest.
+           1-to check for a substring with the most organized elements. ex : [1, -2, 3, 4, -9, 6] has the organized substring [3, 4].
+           2-to calculate the sum of the organized substring.
+           3-if there are multiple organized substrings we compare their sums to see which one has the largest.
+           4-we check the element right before and after the substring in the original string.
+                if the element right BEFORE the substring does not equal subString[0] - 1 we check : 
+                    if it is lower we check the sum of it added to the number before it, if that sum = subString[0] - 1 we add that combo to the substring.
+                    if it is bigger we add that number to the substring from the start, before [0] i mean.
+                if the element right AFTER the substring does not equal subString[n] + 1 we check :
+                    if it is lower we check the sum of it added to the number after it, if that sum = substring[n] + 1 we add that combo to the substring.
+                    if it is bigger we add that number to the substring from the end, after [n] i mean.
+
+12/12/2026, alright that one isn't working so here's another one : 
+            1 - start at array[n], n++ at each iteration
+            2 - if array[n] + array[n+1] > array[n]
+                then combination = array[n], array[n+1]
+                     sum = array[n] + array[n+1]
+                     result = [combination, sum]
+                else continue
+            3 - if result[n][1] + result[n+1][1] > result[n][1]
+                then combination = excludeDuplicates(result[n][0] + result[n+1][0])
+                then sum = combination.
+                else continue
 
 */
